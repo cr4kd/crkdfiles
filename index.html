@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>crkdfiles — Downloads</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0e0e10;
+    --surface: #18181b;
+    --surface2: #222228;
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.18);
+    --accent: #a78bfa;
+    --accent-dim: rgba(167,139,250,0.12);
+    --text: #f4f4f5;
+    --muted: #71717a;
+    --muted2: #52525b;
+    --green: #4ade80;
+    --green-dim: rgba(74,222,128,0.1);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  nav {
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: rgba(14,14,16,0.9);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text);
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .badge {
+    background: var(--accent-dim);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(167,139,250,0.25);
+  }
+
+  /* HERO */
+  .hero {
+    padding: 80px 2rem 60px;
+    max-width: 860px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero p {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 40px;
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .divider {
+    width: 1px;
+    background: var(--border);
+    height: 40px;
+    align-self: center;
+  }
+
+  /* SEARCH */
+  .search-section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem 48px;
+  }
+
+  .search-bar {
+    display: flex;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 8px 8px 16px;
+    transition: border-color 0.2s;
+  }
+
+  .search-bar:focus-within {
+    border-color: var(--accent);
+  }
+
+  .search-bar input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 15px;
+  }
+
+  .search-bar input::placeholder { color: var(--muted2); }
+
+  .search-btn {
+    background: var(--accent);
+    color: #0e0e10;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .search-btn:hover { opacity: 0.85; }
+
+  /* FILTER TABS */
+  .filter-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .tab {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .tab:hover {
+    border-color: var(--border-hover);
+    color: var(--text);
+  }
+
+  .tab.active {
+    background: var(--accent-dim);
+    border-color: rgba(167,139,250,0.4);
+    color: var(--accent);
+  }
+
+  /* MAIN GRID */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem 80px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .section-count {
+    font-size: 13px;
+    color: var(--muted2);
+  }
+
+  /* FILE CARDS */
+  .files-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .file-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: border-color 0.15s, background 0.15s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .file-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: transparent;
+    border-radius: 10px 0 0 10px;
+    transition: background 0.15s;
+  }
+
+  .file-card:hover {
+    border-color: var(--border-hover);
+    background: var(--surface2);
+  }
+
+  .file-card:hover::before {
+    background: var(--accent);
+  }
+
+  .file-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    font-weight: 700;
+    font-family: monospace;
+  }
+
+  .file-icon.zip  { background: rgba(251,191,36,0.12); color: #fbbf24; }
+  .file-icon.pdf  { background: rgba(248,113,113,0.12); color: #f87171; }
+  .file-icon.mp3  { background: rgba(52,211,153,0.12); color: #34d399; }
+  .file-icon.mp4  { background: rgba(96,165,250,0.12); color: #60a5fa; }
+  .file-icon.exe  { background: rgba(167,139,250,0.12); color: #a78bfa; }
+  .file-icon.img  { background: rgba(249,168,212,0.12); color: #f9a8d4; }
+  .file-icon.doc  { background: rgba(74,222,128,0.12);  color: #4ade80; }
+  .file-icon.misc { background: rgba(148,163,184,0.1);  color: #94a3b8; }
+
+  .file-info { flex: 1; min-width: 0; }
+
+  .file-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 3px;
+  }
+
+  .file-meta {
+    display: flex;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+
+  .file-meta span { display: flex; align-items: center; gap: 4px; }
+
+  .file-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .file-size {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: monospace;
+    min-width: 56px;
+    text-align: right;
+  }
+
+  .dl-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 7px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .dl-btn:hover {
+    background: var(--accent-dim);
+    border-color: rgba(167,139,250,0.4);
+    color: var(--accent);
+  }
+
+  .dl-btn svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+
+  /* NEW BADGE */
+  .new-badge {
+    background: var(--green-dim);
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(74,222,128,0.2);
+    text-transform: uppercase;
+  }
+
+  /* EMPTY STATE */
+  .empty {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--muted);
+  }
+
+  .empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.3;
+  }
+
+  .empty h3 {
+    font-size: 17px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 2rem;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted2);
+  }
+
+  /* EDIT MODE BANNER */
+  .edit-banner {
+    background: linear-gradient(90deg, rgba(167,139,250,0.08), rgba(167,139,250,0.04));
+    border: 1px dashed rgba(167,139,250,0.3);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .edit-banner strong { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .hero { padding: 48px 1rem 36px; }
+    .search-section, .main { padding-left: 1rem; padding-right: 1rem; }
+    .file-size { display: none; }
+    .stats-row { gap: 20px; }
+    .divider { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">crkd<span>files</span></div>
+  <div class="nav-right">
+    <span class="badge">v1.0</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">crkdfiles</p>
+  <h1>Simply Cracks,<br><em>Strictly Safe.</em></h1>
+  <p>Every file here is tested before upload. If your antivirus says something ain't clicking then it is a false-posetive. If you do not find what you're looking for then search it up on https://virgil.samidy.com/Software/.</p>
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-num" id="total-files">7</div>
+      <div class="stat-label">Files available</div>
+    </div>
+    <div class="divider"></div>
+    <div class="stat">
+      <div class="stat-num">Free</div>
+      <div class="stat-label">Always free</div>
+    </div>
+    <div class="divider"></div>
+    <div class="stat">
+      <div class="stat-num">Fast</div>
+      <div class="stat-label">Direct downloads</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<section class="search-section">
+  <div class="search-bar">
+    <input type="text" id="search-input" placeholder="Search files by name or type..." oninput="filterFiles()" />
+    <button class="search-btn" onclick="filterFiles()">Search</button>
+  </div>
+  <div class="filter-tabs">
+    <button class="tab active" onclick="setFilter('all', this)">All files</button>
+    <button class="tab" onclick="setFilter('zip', this)">Archives</button>
+    <button class="tab" onclick="setFilter('pdf', this)">Documents</button>
+    <button class="tab" onclick="setFilter('mp3', this)">Audio</button>
+    <button class="tab" onclick="setFilter('mp4', this)">Video</button>
+    <button class="tab" onclick="setFilter('exe', this)">Software</button>
+    <button class="tab" onclick="setFilter('img', this)">Images</button>
+  </div>
+</section>
+
+<!-- FILE LIST -->
+<main class="main">
+  <div class="section-header">
+    <span class="section-title">Available Downloads</span>
+    <span class="section-count" id="count-label">7 files</span>
+  </div>
+
+  <div class="files-grid" id="files-grid"></div>
+</main>
+
+<footer>
+  crkdfiles &mdash; everything free, always.
+</footer>
+
+<script>
+const files = [
+  {
+    name: "FL Studio PRODUCER EDITION ALL PLUGINS",
+    type: "software/exe/crack",
+    size: "1,29 GB",
+    url: "https://drive.google.com/file/d/1qQfPOJ5yQ1g97vE_-kDMB3gj0QSwDRkX/view?usp=drive_link",
+    isNew: false,
+    desc: "Music DAW"
+  },
+  {
+    name: "Sample_Music_Pack.zip",
+    type: "zip",
+    size: "312 MB",
+    date: "Apr 15, 2026",
+    downloads: 89,
+    url: "#",
+    isNew: true,
+    desc: "Archive · 47 files"
+  },
+  {
+    name: "User_Manual_v3.pdf",
+    type: "pdf",
+    size: "2.1 MB",
+    date: "Apr 10, 2026",
+    downloads: 1204,
+    url: "#",
+    isNew: false,
+    desc: "Documentation"
+  },
+  {
+    name: "Podcast_Episode_21.mp3",
+    type: "mp3",
+    size: "54.7 MB",
+    date: "Apr 5, 2026",
+    downloads: 233,
+    url: "#",
+    isNew: false,
+    desc: "Audio · 56 min"
+  },
+  {
+    name: "Demo_Reel_2026.mp4",
+    type: "mp4",
+    size: "890 MB",
+    date: "Mar 29, 2026",
+    downloads: 67,
+    url: "#",
+    isNew: false,
+    desc: "Video · 1080p"
+  },
+  {
+    name: "Wallpaper_Pack_Dark.zip",
+    type: "zip",
+    size: "78 MB",
+    date: "Mar 20, 2026",
+    downloads: 558,
+    url: "#",
+    isNew: false,
+    desc: "Archive · 20 images"
+  },
+  {
+    name: "Changelog_Notes.pdf",
+    type: "pdf",
+    size: "0.4 MB",
+    date: "Mar 12, 2026",
+    downloads: 310,
+    url: "#",
+    isNew: false,
+    desc: "Release notes"
+  }
+];
+
+const iconMap = {
+  zip: "ZIP",
+  pdf: "PDF",
+  mp3: "MP3",
+  mp4: "MP4",
+  exe: "EXE",
+  img: "IMG",
+  doc: "DOC",
+  misc: "FILE"
+};
+
+let currentFilter = "all";
+
+function getIconClass(type) {
+  return iconMap[type] ? type : "misc";
+}
+
+function renderFiles(list) {
+  const grid = document.getElementById("files-grid");
+  document.getElementById("count-label").textContent = `${list.length} file${list.length !== 1 ? "s" : ""}`;
+  document.getElementById("total-files").textContent = files.length;
+
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="empty">
+      <div class="empty-icon">🔍</div>
+      <h3>No files found</h3>
+      <p>Try a different search term or filter.</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(f => `
+    <div class="file-card">
+      <div class="file-icon ${getIconClass(f.type)}">${iconMap[getIconClass(f.type)]}</div>
+      <div class="file-info">
+        <div class="file-name">${f.name}</div>
+        <div class="file-meta">
+          <span>${f.desc}</span>
+          <span>↓ ${f.downloads.toLocaleString()}</span>
+          <span>${f.date}</span>
+        </div>
+      </div>
+      <div class="file-right">
+        ${f.isNew ? '<span class="new-badge">New</span>' : ""}
+        <span class="file-size">${f.size}</span>
+        <a href="${f.url}" class="dl-btn" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download
+        </a>
+      </div>
+    </div>
+  `).join("");
+}
+
+function filterFiles() {
+  const q = document.getElementById("search-input").value.toLowerCase();
+  let list = files;
+  if (currentFilter !== "all") list = list.filter(f => f.type === currentFilter);
+  if (q) list = list.filter(f => f.name.toLowerCase().includes(q) || f.desc.toLowerCase().includes(q));
+  renderFiles(list);
+}
+
+function setFilter(type, btn) {
+  currentFilter = type;
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  filterFiles();
+}
+
+renderFiles(files);
+</script>
+</body>
+</html>
